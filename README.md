@@ -1,4 +1,4 @@
-# Mini-projet INFO802 : planificateur de trajet en véhicule électrique
+# Mini-projet ETRS013 : planificateur de trajet en véhicule électrique
 
 L'utilisateur choisira son véhicule, une ville de départ et une ville d'arrivée.
 L'application calculera l'itinéraire, le **nombre d'arrêts recharge**, la **borne la plus proche**

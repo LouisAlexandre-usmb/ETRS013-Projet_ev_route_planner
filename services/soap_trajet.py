@@ -16,7 +16,7 @@ from spyne import Double, Integer, Unicode
 from spyne.protocol.soap import Soap11
 from spyne.server.wsgi import WsgiApplication
 
-NAMESPACE = 'info802.vehicules.electriques.soap'
+NAMESPACE = 'etrs013.vehicules.electriques.soap'
 
 VITESSE_PAR_DEFAUT_KMH = 90.0     # si le client ne donne pas de vitesse moyenne
 PRIX_KWH_PAR_DEFAUT = 0.40        # prix moyen d'un kWh sur borne rapide (EUR)
