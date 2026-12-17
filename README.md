@@ -20,15 +20,11 @@ Langage : **Python**, dans la continuité du TD1 (Spyne pour le service SOAP, Ze
                     (Spyne :8000)
 ```
 
-## Avancement
+## État actuel
 
-| # | Consigne du sujet | État |
-|---|---|---|
-| 1 | Service **SOAP** : temps de trajet selon distance, autonomie et temps de recharge | ✅ `services/soap_trajet.py` |
-| 2 | Service **REST** : bornes de recharge près de coordonnées GPS | À faire |
-| 3 | Service **REST de cartographie** pour afficher le trajet | À faire |
-| 4 | Service **GraphQL** : liste des véhicules | À faire |
-| 5 | **Notre API** JSON pour un tiers + une IHM différente | À faire |
+Le service SOAP de calcul du temps de trajet est en place et testé.
+
+Reste à intégrer : la recherche de bornes de recharge (REST), la cartographie (REST), la liste des véhicules (GraphQL), puis notre propre API JSON et l'interface web.
 
 ## Service SOAP
 
