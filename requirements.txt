@@ -1,4 +1,6 @@
 spyne==2.14.0
 lxml
 zeep
+flask
+requests
 pytest
