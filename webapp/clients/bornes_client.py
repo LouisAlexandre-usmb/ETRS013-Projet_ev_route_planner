@@ -12,6 +12,8 @@ de (lat, lon) il faut donc écrire geom'POINT(lat lon)' au lieu du POINT(lon lat
 Pour placer la borne sur la carte, on utilise les champs consolidated_latitude/longitude
 qui, eux, sont corrects.
 """
+import re
+
 import requests
 
 from .erreurs import ServiceIndisponible
@@ -54,13 +56,23 @@ def _nettoyer_commune(commune):
     return ' '.join(mots) or commune
 
 
+def _commune_depuis_adresse(brut):
+    """Repli quand la commune n'est pas renseignée : on la déduit de l'adresse.
+    "[..][..][Ville]" -> "Ville" ; "rue, 26140 Ville" ou "rue 74000 Ville" -> "Ville" (après le code postal)."""
+    if brut.startswith('['):
+        return brut.strip('[]').split('][')[-1]
+    dernier = brut.split(',')[-1]
+    apres_cp = re.search(r'\b\d{5}\s+(.+)', dernier)
+    if apres_cp and apres_cp.group(1).strip().lower() != 'france':
+        return apres_cp.group(1)
+    return dernier          # ex. "Ville 51370 France" : _nettoyer_commune retire CP et pays
+
+
 def _formater(b):
     adresse = _nettoyer_adresse(b.get('adresse_station'))
     commune = b.get('consolidated_commune')
     if not commune and b.get('adresse_station'):
-        brut = b['adresse_station']
-        # repli : dernier élément de l'adresse ("[..][..][Ville]" ou "rue, CP Ville")
-        commune = brut.strip('[]').split('][')[-1] if brut.startswith('[') else brut.split(',')[-1]
+        commune = _commune_depuis_adresse(b['adresse_station'])
     return {
         'nom': b.get('nom_station'),
         'adresse': adresse,

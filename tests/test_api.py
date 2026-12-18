@@ -140,3 +140,14 @@ def test_nettoyage_adresses_bornes():
                                  'consolidated_commune': None})
     assert b['ville'] == 'Saint-Rambert'
     assert bornes_client._nettoyer_commune('Thillois 51370 France') == 'Thillois'
+
+
+def test_ville_deduite_d_une_adresse_sans_virgule():
+    """Adresse "rue CP Ville" sans virgule : la ville est ce qui suit le code postal."""
+    from clients import bornes_client
+    b = bornes_client._formater({'adresse_station': 'Rue des Glières 74000 Annecy',
+                                 'consolidated_commune': None})
+    assert b['ville'] == 'Annecy'
+    b = bornes_client._formater({'adresse_station': '1 Rue Thomas Ruphy, Annecy 74000 France',
+                                 'consolidated_commune': None})
+    assert b['ville'] == 'Annecy'
